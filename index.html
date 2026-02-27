@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Custom Genie | Custom Name Badges, Stickers & Promotional Products</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #fafafa;
+  --white: #ffffff;
+  --dark: #0f172a;
+  --gray-100: #f1f5f9;
+  --gray-200: #e2e8f0;
+  --gray-400: #94a3b8;
+  --gray-600: #475569;
+  --primary: #7c3aed;
+  --primary-light: #a78bfa;
+  --primary-dark: #5b21b6;
+  --accent: #06b6d4;
+  --gradient: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%);
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Navigation */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.nav-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  font-size: 24px;
+  font-weight: 800;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--gray-600);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+.nav-cta {
+  background: var(--dark);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.nav-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* Hero */
+.hero {
+  padding: 160px 24px 100px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  background: linear-gradient(180deg, #f0f4ff 0%, #fafafa 100%);
+  z-index: 0;
+}
+
+.hero-shapes {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.5;
+  filter: blur(60px);
+}
+
+.shape-1 {
+  width: 400px;
+  height: 400px;
+  background: var(--primary-light);
+  top: -100px;
+  right: 10%;
+}
+
+.shape-2 {
+  width: 300px;
+  height: 300px;
+  background: var(--accent);
+  bottom: 0;
+  left: 5%;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: white;
+  border: 1px solid var(--gray-200);
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gray-600);
+  margin-bottom: 24px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.hero-badge span {
+  color: var(--primary);
+}
+
+.hero h1 {
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 24px;
+  letter-spacing: -2px;
+}
+
+.hero h1 .gradient {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  font-size: 20px;
+  color: var(--gray-600);
+  max-width: 600px;
+  margin: 0 auto 40px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background: var(--gradient);
+  color: white;
+  padding: 16px 32px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  transition: all 0.3s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 40px rgba(124, 58, 237, 0.3);
+}
+
+.btn-secondary {
+  background: white;
+  color: var(--dark);
+  padding: 16px 32px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  border: 2px solid var(--gray-200);
+  transition: all 0.3s;
+}
+
+.btn-secondary:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* Trust Bar */
+.trust-bar {
+  padding: 40px 24px;
+  background: white;
+  border-top: 1px solid var(--gray-200);
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.trust-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 64px;
+  flex-wrap: wrap;
+}
+
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gray-600);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.trust-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--gray-100);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+/* Categories */
+.categories {
+  padding: 100px 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.section-header h2 {
+  font-size: 44px;
+  font-weight: 800;
+  margin-bottom: 16px;
+  letter-spacing: -1px;
+}
+
+.section-header p {
+  font-size: 18px;
+  color: var(--gray-600);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.category-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--gray-200);
+  transition: all 0.4s;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+}
+
+.category-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+  border-color: var(--primary-light);
+}
+
+.category-image {
+  height: 200px;
+  background: var(--gray-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 64px;
+  position: relative;
+  overflow: hidden;
+}
+
+.category-image::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--gradient);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.category-card:hover .category-image::after {
+  opacity: 0.1;
+}
+
+.category-content {
+  padding: 24px;
+}
+
+.category-content h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.category-content p {
+  font-size: 14px;
+  color: var(--gray-600);
+  margin-bottom: 16px;
+}
+
+.category-price {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* Features */
+.features {
+  padding: 100px 24px;
+  background: var(--dark);
+  color: white;
+}
+
+.features-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.features .section-header h2 {
+  color: white;
+}
+
+.features .section-header p {
+  color: var(--gray-400);
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.feature-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  padding: 40px;
+  transition: all 0.3s;
+}
+
+.feature-card:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: var(--primary);
+  transform: translateY(-4px);
+}
+
+.feature-icon {
+  width: 60px;
+  height: 60px;
+  background: var(--gradient);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  margin-bottom: 24px;
+}
+
+.feature-card h3 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.feature-card p {
+  color: var(--gray-400);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* Products */
+.products {
+  padding: 100px 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.product-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--gray-200);
+  transition: all 0.3s;
+  text-decoration: none;
+  color: inherit;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+}
+
+.product-image {
+  height: 180px;
+  background: var(--gray-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+}
+
+.product-content {
+  padding: 20px;
+}
+
+.product-content h4 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.product-content .price {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.product-content .price span {
+  font-size: 13px;
+  color: var(--gray-400);
+  font-weight: 500;
+}
+
+/* Reviews */
+.reviews {
+  padding: 100px 24px;
+  background: linear-gradient(180deg, #f0f4ff 0%, #fafafa 100%);
+}
+
+.reviews-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.review-card {
+  background: white;
+  border-radius: 16px;
+  padding: 32px;
+  border: 1px solid var(--gray-200);
+}
+
+.review-stars {
+  color: #fbbf24;
+  font-size: 18px;
+  margin-bottom: 16px;
+  letter-spacing: 2px;
+}
+
+.review-text {
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 20px;
+  color: var(--gray-600);
+}
+
+.review-author {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+/* CTA */
+.cta {
+  padding: 120px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--gradient);
+  opacity: 0.05;
+}
+
+.cta-content {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.cta h2 {
+  font-size: 48px;
+  font-weight: 800;
+  margin-bottom: 20px;
+  letter-spacing: -1px;
+}
+
+.cta p {
+  font-size: 18px;
+  color: var(--gray-600);
+  margin-bottom: 40px;
+}
+
+/* Footer */
+.footer {
+  background: var(--dark);
+  color: white;
+  padding: 80px 24px 40px;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 64px;
+  margin-bottom: 60px;
+}
+
+.footer-brand h3 {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 16px;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.footer-brand p {
+  color: var(--gray-400);
+  font-size: 15px;
+  line-height: 1.7;
+  max-width: 300px;
+}
+
+.footer-col h4 {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+  color: var(--gray-400);
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col li {
+  margin-bottom: 12px;
+}
+
+.footer-col a {
+  color: white;
+  text-decoration: none;
+  font-size: 15px;
+  transition: color 0.2s;
+}
+
+.footer-col a:hover {
+  color: var(--primary-light);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 32px;
+  text-align: center;
+  color: var(--gray-400);
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .category-grid { grid-template-columns: repeat(2, 1fr); }
+  .features-grid { grid-template-columns: 1fr; }
+  .products-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hero h1 { font-size: 40px; }
+  .hero { padding: 140px 24px 80px; }
+  .trust-container { gap: 32px; }
+  .category-grid { grid-template-columns: 1fr; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .products-grid { grid-template-columns: 1fr; }
+  .section-header h2 { font-size: 32px; }
+  .cta h2 { font-size: 32px; }
+  .footer-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav">
+  <div class="nav-container">
+    <a href="/" class="nav-logo">Custom Genie</a>
+    <ul class="nav-links">
+      <li><a href="#">Name Badges</a></li>
+      <li><a href="#">Stickers</a></li>
+      <li><a href="#">Pens</a></li>
+      <li><a href="#">All Products</a></li>
+    </ul>
+    <a href="#" class="nav-cta">Get Started</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge"><span>✨ New</span> — No Minimum Orders, No Setup Fees</div>
+    <h1>Bring Your <span class="gradient">Brand to Life</span> with Custom Products</h1>
+    <p>Premium name badges, stickers, and promotional items. Full-color printing, fast delivery, and 30+ years of proven quality.</p>
+    <div class="hero-buttons">
+      <a href="#" class="btn-primary">Shop All Products →</a>
+      <a href="#" class="btn-secondary">Request Quote</a>
+    </div>
+  </div>
+</section>
+
+<!-- Trust Bar -->
+<section class="trust-bar">
+  <div class="trust-container">
+    <div class="trust-item">
+      <div class="trust-icon">🚚</div>
+      <span>Fast Delivery</span>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">💰</div>
+      <span>No Setup Fees</span>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">📦</div>
+      <span>No Minimums</span>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">🎨</div>
+      <span>Full Color Printing</span>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">⭐</div>
+      <span>30+ Years Experience</span>
+    </div>
+  </div>
+</section>
+
+<!-- Categories -->
+<section class="categories">
+  <div class="section-header">
+    <h2>Shop by Category</h2>
+    <p>Everything you need to elevate your brand identity, from professional name badges to custom stickers.</p>
+  </div>
+  
+  <div class="category-grid">
+    <a href="#" class="category-card">
+      <div class="category-image">🏷️</div>
+      <div class="category-content">
+        <h3>Name Badges</h3>
+        <p>Professional metal & plastic badges for your team</p>
+        <span class="category-price">From $11.46</span>
+      </div>
+    </a>
+    
+    <a href="#" class="category-card">
+      <div class="category-image">🔲</div>
+      <div class="category-content">
+        <h3>Custom Stickers</h3>
+        <p>Domed, vinyl, and paper stickers in any shape</p>
+        <span class="category-price">From $0.19</span>
+      </div>
+    </a>
+    
+    <a href="#" class="category-card">
+      <div class="category-image">🖊️</div>
+      <div class="category-content">
+        <h3>Pens & Pencils</h3>
+        <p>Branded writing instruments for giveaways</p>
+        <span class="category-price">From $0.99</span>
+      </div>
+    </a>
+    
+    <a href="#" class="category-card">
+      <div class="category-image">📋</div>
+      <div class="category-content">
+        <h3>Labels & Tags</h3>
+        <p>Product labels, shelf tags, and more</p>
+        <span class="category-price">From $0.15</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="features">
+  <div class="features-container">
+    <div class="section-header">
+      <h2>Why Choose Custom Genie?</h2>
+      <p>We make promotional products simple, affordable, and enchantingly good.</p>
+    </div>
+    
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Lightning Fast</h3>
+        <p>Most orders ship within 2-3 business days. Need it faster? We've got rush options that deliver.</p>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3>No Minimums</h3>
+        <p>Order 1 or 10,000 — we don't believe in forcing you to buy more than you need. Ever.</p>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon">💳</div>
+        <h3>No Hidden Fees</h3>
+        <p>Zero setup fees, zero artwork fees, zero surprises. The price you see is the price you pay.</p>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon">🎨</div>
+        <h3>Vibrant Full Color</h3>
+        <p>State-of-the-art digital printing ensures your logos and designs pop with brilliant, accurate color.</p>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon">🏭</div>
+        <h3>World Emblem Quality</h3>
+        <p>Backed by 30+ years of manufacturing excellence from the world's largest emblem producer.</p>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon">🤝</div>
+        <h3>Expert Support</h3>
+        <p>Real humans ready to help. Questions about your order? We're just a call or click away.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Products -->
+<section class="products">
+  <div class="section-header">
+    <h2>Popular Products</h2>
+    <p>Best sellers loved by thousands of businesses.</p>
+  </div>
+  
+  <div class="products-grid">
+    <a href="#" class="product-card">
+      <div class="product-image">🪪</div>
+      <div class="product-content">
+        <h4>Executive Metal Name Badge</h4>
+        <div class="price">$21.95 <span>each</span></div>
+      </div>
+    </a>
+    
+    <a href="#" class="product-card">
+      <div class="product-image">🏷️</div>
+      <div class="product-content">
+        <h4>Prestige Plastic Name Badge</h4>
+        <div class="price">$11.46 <span>each</span></div>
+      </div>
+    </a>
+    
+    <a href="#" class="product-card">
+      <div class="product-image">✨</div>
+      <div class="product-content">
+        <h4>Domed Silver Vinyl Sticker</h4>
+        <div class="price">$0.19 <span>per sticker</span></div>
+      </div>
+    </a>
+    
+    <a href="#" class="product-card">
+      <div class="product-image">🖊️</div>
+      <div class="product-content">
+        <h4>Custom Branded Pen</h4>
+        <div class="price">$0.99 <span>each</span></div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section class="reviews">
+  <div class="reviews-container">
+    <div class="section-header">
+      <h2>Loved by Businesses</h2>
+      <p>See what our customers have to say.</p>
+    </div>
+    
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The name badges look amazing! Great quality, fast shipping, and the customer service was incredibly helpful. Will definitely order again."</p>
+        <div class="review-author">Mike F. — Verified Buyer</div>
+      </div>
+      
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Arrived quickly and the print quality exceeded my expectations. Love that there's no minimum order — perfect for our small business."</p>
+        <div class="review-author">Jason A. — Verified Buyer</div>
+      </div>
+      
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"A+++ experience! The stickers are perfect for our product packaging. Colors are vibrant and the domed finish looks premium."</p>
+        <div class="review-author">Jennifer C. — Verified Buyer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta-bg"></div>
+  <div class="cta-content">
+    <h2>Ready to Elevate Your Brand?</h2>
+    <p>Join thousands of businesses who trust Custom Genie for professional, affordable custom products.</p>
+    <a href="#" class="btn-primary">Shop Now →</a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Custom Genie</h3>
+        <p>Making your promotional dreams come true since 1993. A World Emblem company.</p>
+      </div>
+      
+      <div class="footer-col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="#">Name Badges</a></li>
+          <li><a href="#">Stickers</a></li>
+          <li><a href="#">Pens</a></li>
+          <li><a href="#">Labels</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Shipping Info</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">1-877-422-0624</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2026 Custom Genie. All rights reserved. A World Emblem International Company.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
